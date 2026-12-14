@@ -4,9 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-hyper = { version = "1", features = ["full"] }
+rama = { version = "0.5.0", features = ["proxy-full"] }
 tokio = { version = "1", features = ["full"] }
-http-body-util = "0.1"
-hyper-util = { version = "0.1", features = ["full"] }
 tracing = "0.1"
 tracing-subscriber = "0.3"
