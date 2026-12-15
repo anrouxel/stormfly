@@ -12,7 +12,10 @@ use rama::{
     graceful::Scope,
     http::{
         Body, Response, StatusCode,
-        client::EasyHttpWebClient,
+        client::{
+            EasyHttpWebClient, HttpConnectorLayer,
+            proxy::layer::HttpConnectProxyConnector,
+        },
         layer::{
             remove_header::{RemoveRequestHeaderLayer, RemoveResponseHeaderLayer},
             trace::TraceLayer,
@@ -23,7 +26,10 @@ use rama::{
     },
     js::pac::{FetchPacScript, PacScriptCacheLayer},
     layer::{ConsumeErrLayer, timeout::TimeoutLayer},
-    net::proxy::IoForwardService,
+    net::{
+        client::{MaybeProxiedConnector, ProxiedRoute, ProxyRoutesConnector},
+        proxy::IoForwardService,
+    },
     service::service_fn,
     tcp::{client::service::TcpConnector, posted_recv::PostedRecvLayer, server::TcpListener},
 };
@@ -122,79 +128,5 @@ async fn main() -> Result<(), Box<dyn Error + Send + Sync>> {
     let scope = Scope::new()
         .with_default_signal()
         .with_grace(Duration::from_secs(30));
-
-    let http_client = EasyHttpWebClient::default();
-    let pac_provider =
-        PacScriptCacheLayer::new().into_layer(FetchPacScript::new(http_client.clone()));
-
-    #[cfg(target_os = "windows")]
-    let proxy_client = Arc::new(
-        SystemProxyLayer::new()
-            .with_pac_service(SystemPacProxy::new(pac_provider))
-            .into_layer(http_client),
-    );
-
-    #[cfg(not(target_os = "windows"))]
-    let proxy_client = {
-        let pac_env = std::env::var("WSL_PAC_URL")?;
-        let pac_url: Uri = pac_env.parse()?;
-        let resolver = Arc::new(PacResolver::builder().build(pac_provider, pac_url)?);
-        Arc::new(PacProxyRoutesLayer::new(resolver).into_layer(http_client))
-    };
-
-    let weak_scope = scope.clone_weak();
-
-    scope.spawn_task(async move {
-        // 1. Serveur TCP
-        let tcp_listener = TcpListener::build(weak_scope.clone())
-            .bind_address("127.0.0.1:12001")
-            .await
-            .expect("Unable to bind TCP listener");
-
-        // 2. Connecteur pour les tunnels CONNECT
-        let connect = EagerHttpProxyConnector::new(
-            TimeoutLayer::new(Duration::from_secs(30)).into_layer(DnsConnector::new(
-                PostedRecvLayer::new().into_layer(TcpConnector::new()),
-            )),
-            IoForwardService::new(weak_scope.clone()),
-        );
-
-        // 3. Serveur HTTP
-        let http_service = HttpServer::auto(weak_scope.clone()).service(
-            (
-                TraceLayer::new_for_http(),
-                ConsumeErrLayer::default(),
-                // Gestion des tunnels HTTPS
-                UpgradeLayer::new(weak_scope.clone(), MethodMatcher::CONNECT, connect),
-                // Nettoyage des headers HTTP
-                RemoveResponseHeaderLayer::hop_by_hop(),
-                RemoveRequestHeaderLayer::hop_by_hop(),
-            )
-                .into_layer(service_fn(move |req| {
-                    let client = Arc::clone(&proxy_client);
-                    async move {
-                        match client.serve(req).await {
-                            Ok(response) => Ok::<_, Infallible>(response),
-                            Err(err) => {
-                                error!(?err, "HTTP proxy request failed");
-
-                                Ok(Response::builder()
-                                    .status(StatusCode::BAD_GATEWAY)
-                                    .body(Body::empty())
-                                    .unwrap())
-                            }
-                        }
-                    }
-                })),
-        );
-
-        info!("HTTP proxy listening on 127.0.0.1:12001");
-
-        // 4. Démarrage du serveur
-        tcp_listener.serve(http_service).await;
-    });
-
-    // 5. Arrêt gracieux
-    scope.join().await.expect("Graceful shutdown");
     Ok(())
 }
