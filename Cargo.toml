@@ -4,9 +4,16 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+auto-launch = "0.6.1"
 clap = { version = "4.6.10", features = ["derive", "cargo", "unicode", "env", "wrap_help", "string"] }
 clap-verbosity-flag = { version = "3.0.4", default-features = false, features = ["tracing"] }
 rama = { version = "0.5.0", features = ["proxy-full", "http-full", "pac"] }
 tokio = { version = "1", features = ["full"] }
 tracing = "0.1"
 tracing-subscriber = "0.3"
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+strip = true
