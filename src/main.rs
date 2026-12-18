@@ -1,14 +1,11 @@
-use std::{fs, path::PathBuf};
+use std::{fs, path::PathBuf, time::Duration};
 
 use clap::Parser;
 use rama::{
-    Layer,
-    http::{client::EasyHttpWebClient, layer::uri::FileUriLayer},
-    js::{
+    Layer, dns::client::{HickoryDnsResolver, hickory::resolver::config::ResolverOpts}, http::{client::EasyHttpWebClient, layer::uri::FileUriLayer}, js::{
         JsBackend,
         pac::{FetchPacScript, PacEnv, PacResolver, PacUrlSanitize},
-    },
-    net::uri::Uri,
+    }, net::uri::Uri,
 };
 use tracing::info;
 use url::Url;
@@ -44,7 +41,13 @@ async fn main() {
 
     let provider = FetchPacScript::new(fetch_client);
 
-    let env = PacEnv::default();
+    let mut dns_options = ResolverOpts::default();
+    dns_options.positive_max_ttl = Some(Duration::from_secs(60));
+    dns_options.negative_min_ttl = Some(Duration::from_secs(10));
+    dns_options.negative_max_ttl = Some(Duration::from_secs(10));
+    let dns_resolver = HickoryDnsResolver::try_new_system_with_options(dns_options).unwrap();
+
+    let env = PacEnv::default().with_dns_resolver(dns_resolver);
     let resolver = PacResolver::builder()
         .with_backend(JsBackend::Native)
         .with_env(env)
