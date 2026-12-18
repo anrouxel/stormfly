@@ -1,10 +1,28 @@
+use std::{fs, path::PathBuf};
+
 use clap::Parser;
+use rama::{
+    Layer,
+    http::{client::EasyHttpWebClient, layer::uri::FileUriLayer},
+    js::{
+        JsBackend,
+        pac::{FetchPacScript, PacEnv, PacResolver, PacUrlSanitize},
+    },
+    net::uri::Uri,
+};
 use tracing::info;
+use url::Url;
 
 #[derive(Debug, Parser)]
 struct Cli {
     #[command(flatten)]
     verbosity: clap_verbosity_flag::Verbosity,
+
+    #[arg(long, value_name = "PATH", help = "Path to the PAC file")]
+    pac_path: PathBuf,
+
+    #[arg(long, value_name = "URL", help = "URL to resolve using the PAC file")]
+    url: Url,
 }
 
 #[tokio::main]
@@ -14,4 +32,43 @@ async fn main() {
         .with_max_level(cli.verbosity)
         .init();
     info!("Hello, world!");
+
+    let pac_path = fs::canonicalize(&cli.pac_path).expect("Failed to canonicalize PAC file path");
+    let pac_uri: Uri = Url::from_file_path(pac_path)
+        .unwrap()
+        .as_str()
+        .parse()
+        .unwrap();
+
+    let fetch_client = FileUriLayer::new().into_layer(EasyHttpWebClient::default());
+
+    let provider = FetchPacScript::new(fetch_client);
+
+    let env = PacEnv::default();
+    let resolver = PacResolver::builder()
+        .with_backend(JsBackend::Native)
+        .with_env(env)
+        .with_sanitize(PacUrlSanitize::All)
+        .build(provider, pac_uri)
+        .unwrap();
+
+    for _ in 0..5 {
+        for url in [
+            "https://google.com",
+            "https://github.com",
+            "https://www.google.com",
+        ] {
+            let uri: Uri = url.parse().unwrap();
+            let start = std::time::Instant::now();
+
+            let directive = resolver.find_proxy(&uri).await.unwrap();
+
+            info!(
+                "Evaluation of {} took {:?}: {:?}",
+                uri,
+                start.elapsed(),
+                directive
+            );
+        }
+    }
 }
