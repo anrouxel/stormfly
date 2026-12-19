@@ -2400,8 +2400,7 @@ dependencies = [
 [[package]]
 name = "rama"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "08e04e1841571cefefd467992b8fe6d6b52323ed30c3e4ef269fe8615d10133c"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "base64",
@@ -2481,8 +2480,7 @@ dependencies = [
 [[package]]
 name = "rama-core"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48796eb7d13d3584e0dd5aeeecd5278b7ffb5ed58d608f6d85a4b0e0fb05c6de"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "asynk-strim",
@@ -2509,8 +2507,7 @@ dependencies = [
 [[package]]
 name = "rama-crypto"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d7f98fa9f97b158e918239bae5a2f91903d288ba8f98e9c2408ba4b7de9e6857"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "base64",
@@ -2543,8 +2540,7 @@ dependencies = [
 [[package]]
 name = "rama-dns"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "75ba38ee36371d1a8b3abd592985505fb9237c780d9f96aa228c86fef31b9c3f"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "arc-swap",
@@ -2569,8 +2565,7 @@ dependencies = [
 [[package]]
 name = "rama-error"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "179bf85b41bbba6faa81ef353addc8704c8a792a9491bc340343d602bfe37fa9"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "tokio",
 ]
@@ -2578,8 +2573,7 @@ dependencies = [
 [[package]]
 name = "rama-fastcgi"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "36e2590cd57d6e1c98efb80a04b281b5d9e0fd3b5672ef91cd4eab61b44124ba"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "memchr",
  "rama-core",
@@ -2593,8 +2587,7 @@ dependencies = [
 [[package]]
 name = "rama-grpc"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f04cb97e0630ad02c6696cffa3a555d5210a4834decb3078e2a6a9902d5bdd26"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "arc-swap",
  "base64",
@@ -2621,8 +2614,7 @@ dependencies = [
 [[package]]
 name = "rama-grpc-build"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "55baa4aed2d1354787e1fe2f86587c9336b1537ae4a05c0666a1e8fb371a110a"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "prettyplease",
  "proc-macro-crate",
@@ -2638,8 +2630,7 @@ dependencies = [
 [[package]]
 name = "rama-grpc-macros"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f6838f2cb422e5cd797abf4029c28058661727cee8017b37b0508cb09abc5ae1"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -2650,8 +2641,7 @@ dependencies = [
 [[package]]
 name = "rama-haproxy"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "25fbc73e39eb5b866ac929c69287e26c3b8a8b6d75b1b797c83c3d6f79d2d92b"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "rama-core",
  "rama-net",
@@ -2662,8 +2652,7 @@ dependencies = [
 [[package]]
 name = "rama-http"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e0b4bcba437fd4b5d1c6c34ebac4553c9d2009f780b88d4a384a56e76f9d9745"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "async-compression",
@@ -2704,8 +2693,7 @@ dependencies = [
 [[package]]
 name = "rama-http-backend"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a125fbd61bc4d759949a1d80eacb5908656032c056da8ef8f61fc859f37cb70f"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "parking_lot 0.13.0",
@@ -2729,8 +2717,7 @@ dependencies = [
 [[package]]
 name = "rama-http-core"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e4bd2ea767a1fcac67dc121a490904d005394cbb5cc20769ec7693e1694eeb60"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "atomic-waker",
@@ -2757,8 +2744,7 @@ dependencies = [
 [[package]]
 name = "rama-http-headers"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "595e3691d115e5689c6d222c620bb7d791132605248c0fbeaaddd6bbe2769e3e"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "base64",
@@ -2777,8 +2763,7 @@ dependencies = [
 [[package]]
 name = "rama-http-hyperium"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6eada3eba065f1828df7346276444f8d20c075c4fb8e0619bbf34370dd7f1f7f"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "http",
  "http-body",
@@ -2791,8 +2776,7 @@ dependencies = [
 [[package]]
 name = "rama-http-macros"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "44368ada0a421bb952d217d28f8fde0a1a9dc3619ed2d9477589cb868ed7ced2"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -2803,8 +2787,7 @@ dependencies = [
 [[package]]
 name = "rama-http-types"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "69f13dc6c55644f1158ab904184fb4396f81cfac6270bddd17f2297f10f9400c"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "bytes",
  "fnv",
@@ -2835,8 +2818,7 @@ dependencies = [
 [[package]]
 name = "rama-icap"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cfbf28d86b8fe73ab3a998921260a31ca4136fe4fe852a3331e66a27bca077df"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "itoa",
  "memchr",
@@ -2852,8 +2834,7 @@ dependencies = [
 [[package]]
 name = "rama-js"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cbcf2744b566d63c1d2b29359430db6ee30b64c05e472b6c9923094ab2b67880"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "core-foundation",
@@ -2870,8 +2851,7 @@ dependencies = [
 [[package]]
 name = "rama-json"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "75080ba0c9d58affb7030ba450089a2cb66aafb77c3c8043e1caff7d689f1640"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "fearless_simd",
  "itoa",
@@ -2886,8 +2866,7 @@ dependencies = [
 [[package]]
 name = "rama-macros"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "81145bdbedca142e5bf5997190c5b1864bb769382ae291ecc67d1d70d954fa6e"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "proc-macro-crate",
  "proc-macro2",
@@ -2898,8 +2877,7 @@ dependencies = [
 [[package]]
 name = "rama-masque"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e9579983a9fc7f4863717aa63061d072bfc8da22ceec6dda8d224bcbbb5e105e"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "arc-swap",
@@ -2919,8 +2897,7 @@ dependencies = [
 [[package]]
 name = "rama-net"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6dfd61bf14499e7217362e8298041c6376a76dc346a841f20a820a18baa4b350"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "arc-swap",
@@ -2961,8 +2938,7 @@ dependencies = [
 [[package]]
 name = "rama-pac"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b13b4c2f5e0c98ef72df79c89b2040f76a41011ef08ed093445c4c1dcd85d0b3"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "arc-swap",
@@ -2981,8 +2957,7 @@ dependencies = [
 [[package]]
 name = "rama-proxy"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6dc0b3cfc90930820e3a0a001473ae34a70559e5616ec52fd4e9ada836f795f8"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "arc-swap",
  "rama-core",
@@ -2998,8 +2973,7 @@ dependencies = [
 [[package]]
 name = "rama-quic"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c359072c70b10cba0c392372508eb841c924e94b08c6fae32539c14cb7e214bc"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "fastbloom",
@@ -3026,8 +3000,7 @@ dependencies = [
 [[package]]
 name = "rama-quic-proto"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "54fc6ead7ad047427f2023236d74d3233a3bd1bce701898dd2bf77a2069ad20a"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "rama-core",
  "rama-tls",
@@ -3039,8 +3012,7 @@ dependencies = [
 [[package]]
 name = "rama-socks5"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e39a91172b793e42a7eb09a00a0c51b2956698fa2863e50bba041b1e18beb3f1"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "byteorder",
  "rama-core",
@@ -3055,8 +3027,7 @@ dependencies = [
 [[package]]
 name = "rama-tcp"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "aa448d4f0124789160e4c476eb5a2a549e64d39be75f08a94f769128d22933c7"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "libc",
  "parking_lot 0.13.0",
@@ -3072,8 +3043,7 @@ dependencies = [
 [[package]]
 name = "rama-tls"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3e8dddceb1fdcb1980131ae648e967cc43dfbfd508006fdb5ad8eaa1dcb5ce96"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "arc-swap",
@@ -3099,8 +3069,7 @@ dependencies = [
 [[package]]
 name = "rama-tls-boring"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c0beed0f4bde1ff14d3f17d087442b712bc1a27cda322f95042a3a01a844104d"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "arc-swap",
@@ -3127,8 +3096,7 @@ dependencies = [
 [[package]]
 name = "rama-tls-rustls"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3dd69195208f7c5f831fb3a6f04d27263d02005afa181964371010ee1a1b4c31"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "moka",
  "pin-project-lite",
@@ -3147,8 +3115,7 @@ dependencies = [
 [[package]]
 name = "rama-tower"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "6483f96407f3e9d713d680136cb6fdc166e72457bb233cbe460219f4e66ae2fb"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "http",
  "http-body",
@@ -3163,8 +3130,7 @@ dependencies = [
 [[package]]
 name = "rama-ua"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "effe6cc860562e4e8cb3cc64b7818013b29cfa3ca9f79e2a738176ff30f3d966"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "chacha20",
@@ -3183,8 +3149,7 @@ dependencies = [
 [[package]]
 name = "rama-udp"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "78708d220ec4f0f6352f19554c4dfd5d811def3901d0a0ed95c5f6fa92af9e49"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "ahash",
  "libc",
@@ -3200,8 +3165,7 @@ dependencies = [
 [[package]]
 name = "rama-unix"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "9af3e9b948e7e45ef047cdeef323b2e2bf270c8069933ff50e81a40ec24bd842"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "libc",
  "pin-project-lite",
@@ -3214,8 +3178,7 @@ dependencies = [
 [[package]]
 name = "rama-utils"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5ae165dde4eb8603cf8b3d83fdf9b8ac34540c28f34c6f9561d0bb9d3e32ad41"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "atomic-waker",
  "base64",
@@ -3237,8 +3200,7 @@ dependencies = [
 [[package]]
 name = "rama-ws"
 version = "0.5.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "3a5a78b39f24dcd1e86506fc4b5d27097c4093bfc4cee24cb78e70f44cf5cad7"
+source = "git+https://github.com/anrouxel/rama.git?branch=test-cranelift#54db416df4157f90088b82c26de1da41fab39e6d"
 dependencies = [
  "flate2",
  "rama-core",

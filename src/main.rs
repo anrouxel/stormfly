@@ -49,7 +49,7 @@ async fn main() {
 
     let env = PacEnv::default().with_dns_resolver(dns_resolver);
     let resolver = PacResolver::builder()
-        .with_backend(JsBackend::Native)
+        .with_backend(JsBackend::Cranelift)
         .with_env(env)
         .with_sanitize(PacUrlSanitize::All)
         .build(provider, pac_uri)
