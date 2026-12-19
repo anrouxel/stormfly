@@ -6,7 +6,7 @@ edition = "2024"
 [dependencies]
 clap = { version = "4.6.10", features = ["derive", "cargo", "unicode", "env", "wrap_help", "string"] }
 clap-verbosity-flag = { version = "3.0.4", default-features = false, features = ["tracing"] }
-rama = { path = "../rama", features = ["proxy-full", "http-full", "pac", "dns-hickory", "js-cranelift", "js-boa", "js-quickjs"] }
+rama = { git = "https://github.com/anrouxel/rama.git", branch = "test-cranelift", features = ["proxy-full", "http-full", "pac", "dns-hickory", "js-cranelift", "js-boa", "js-quickjs"] }
 tokio = { version = "1", features = ["full"] }
 tracing = "0.1"
 tracing-subscriber = "0.3"
