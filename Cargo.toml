@@ -7,6 +7,7 @@ edition = "2024"
 clap = { version = "4.6.10", features = ["derive", "cargo", "unicode", "env", "wrap_help", "string"] }
 clap-verbosity-flag = { version = "3.0.4", default-features = false, features = ["tracing"] }
 dirs = "7.0.0"
+figment = { version = "0.10.19", features = ["env", "toml"] }
 i18n-embed = { version = "0.16.0", features = ["fluent-system", "desktop-requester"] }
 i18n-embed-fl = "0.10.1"
 rama = { git = "https://github.com/plabayo/rama.git", rev = "08484c952ad3d25689bcf7a42758aaad7c0270b7", version = "0.6.0", features = ["proxy-full", "http-full", "pac", "dns-hickory", "js-cranelift"] }
