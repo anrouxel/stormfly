@@ -2,6 +2,7 @@ use clap::Parser;
 use tracing::info;
 
 #[derive(Debug, Parser)]
+#[command(version, about, long_about = None)]
 struct Cli {
     #[command(flatten)]
     verbosity: clap_verbosity_flag::Verbosity,
