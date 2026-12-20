@@ -10,3 +10,4 @@ rama = { git = "https://github.com/plabayo/rama.git", rev = "08484c952ad3d25689b
 tokio = { version = "1", features = ["full"] }
 tracing = "0.1"
 tracing-subscriber = "0.3"
+url = { version = "2.5.9", features = ["serde"] }
