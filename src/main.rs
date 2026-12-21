@@ -7,6 +7,7 @@ use crate::config::Config;
 
 mod config;
 mod i18n;
+mod proxy;
 
 #[derive(Debug, Parser)]
 #[command(version, about, long_about = None)]
@@ -30,4 +31,6 @@ async fn main() {
     let config = Config::load(cli.config).expect("failed to load config");
 
     info!("{}", fl!("hello-world"));
+
+    proxy::run(config).await;
 }
