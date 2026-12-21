@@ -3,7 +3,7 @@ backend = "native"
 [server]
 listen = "127.0.0.1"
 port = 8080
-grace_secs = 30
+grace = "30s"
 
 [mode]
 mode = "manual"
