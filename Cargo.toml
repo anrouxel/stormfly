@@ -12,6 +12,7 @@ i18n-embed = { version = "0.16.0", features = ["fluent-system", "desktop-request
 i18n-embed-fl = "0.10.1"
 rama = { git = "https://github.com/plabayo/rama.git", rev = "08484c952ad3d25689bcf7a42758aaad7c0270b7", version = "0.6.0", features = ["proxy-full", "http-full", "pac", "dns-hickory", "js-cranelift"] }
 rust-embed = "8.14.0"
+serde = { version = "1.0.230", features = ["derive"] }
 tokio = { version = "1", features = ["full"] }
 tracing = "0.1"
 tracing-subscriber = "0.3"

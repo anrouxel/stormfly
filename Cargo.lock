@@ -4050,6 +4050,7 @@ dependencies = [
  "i18n-embed-fl",
  "rama",
  "rust-embed",
+ "serde",
  "tokio",
  "tracing",
  "tracing-subscriber",
