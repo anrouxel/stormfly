@@ -1,4 +1,4 @@
-use std::{net::{IpAddr, Ipv4Addr}, num::NonZeroU16};
+use std::{net::{IpAddr, Ipv4Addr}, num::NonZeroU16, time::Duration};
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -6,7 +6,8 @@ use serde::{Deserialize, Serialize};
 pub struct Server {
     pub listen: IpAddr,
     pub port: NonZeroU16,
-    pub grace_secs: u64,
+    #[serde(with = "humantime_serde")]
+    pub grace: Duration,
 }
 
 impl Default for Server {
@@ -14,7 +15,7 @@ impl Default for Server {
         Self {
             listen: IpAddr::V4(Ipv4Addr::LOCALHOST),
             port: NonZeroU16::new(8080).unwrap(),
-            grace_secs: 30,
+            grace: Duration::from_secs(30),
         }
     }
 }

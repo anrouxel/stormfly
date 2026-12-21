@@ -1,3 +1,4 @@
+mod dns;
 mod pac;
 mod server;
 
@@ -7,7 +8,8 @@ use directories::ProjectDirs;
 use figment::{Figment, providers::{Env, Format, Serialized, Toml}};
 use serde::{Deserialize, Serialize};
 
-pub use pac::{Pac, PacMode, Backend};
+pub use dns::Dns;
+pub use pac::{Pac, PacBackend, PacMode};
 pub use server::Server;
 use tracing::instrument;
 
@@ -22,6 +24,7 @@ pub struct Config {
     pub server: Server,
     #[serde(flatten)]
     pub pac: Pac,
+    pub dns: Dns,
 }
 
 impl Config {
