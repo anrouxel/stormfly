@@ -1,0 +1,10 @@
+backend = "native"
+
+[server]
+listen = "127.0.0.1"
+port = 8080
+grace_secs = 30
+
+[mode]
+mode = "manual"
+url = "http://127.0.0.1:9000/localproxy-a60fd620.pac"
