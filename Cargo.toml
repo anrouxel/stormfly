@@ -4,6 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
+anyhow = "1.0.105"
 clap = { version = "4.6.10", features = ["derive", "cargo", "unicode", "env", "wrap_help", "string"] }
 clap-verbosity-flag = { version = "3.0.4", default-features = false, features = ["tracing"] }
 directories = "6.0.0"
