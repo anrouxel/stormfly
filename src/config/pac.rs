@@ -13,7 +13,9 @@ pub struct Pac {
 pub enum PacMode {
     #[default]
     Auto,
-    Manual {url : Uri}
+    Manual {
+        url: Uri,
+    },
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]

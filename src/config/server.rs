@@ -1,5 +1,9 @@
-use std::{net::{IpAddr, Ipv4Addr}, num::NonZeroU16, time::Duration};
 use serde::{Deserialize, Serialize};
+use std::{
+    net::{IpAddr, Ipv4Addr},
+    num::NonZeroU16,
+    time::Duration,
+};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 #[serde(default, deny_unknown_fields)]

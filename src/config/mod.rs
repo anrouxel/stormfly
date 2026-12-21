@@ -2,11 +2,14 @@ mod dns;
 mod pac;
 mod server;
 
-use std::{path::PathBuf, sync::LazyLock};
 use anyhow::{Context, Result, bail};
 use directories::ProjectDirs;
-use figment::{Figment, providers::{Env, Format, Serialized, Toml}};
+use figment::{
+    Figment,
+    providers::{Env, Format, Serialized, Toml},
+};
 use serde::{Deserialize, Serialize};
+use std::{path::PathBuf, sync::LazyLock};
 
 pub use dns::Dns;
 pub use pac::{Pac, PacBackend, PacMode};
@@ -17,7 +20,6 @@ use crate::fl;
 
 pub static PROJECT_DIRS: LazyLock<Option<ProjectDirs>> =
     LazyLock::new(|| ProjectDirs::from("eu", "anrouxel", "stormfly"));
-
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct Config {
@@ -40,6 +42,9 @@ impl Config {
             }
             figment = figment.merge(Toml::file(path));
         }
-        figment.merge(Env::prefixed("STORMFLY_").split("__")).extract().with_context(|| fl!("config-invalid"))
+        figment
+            .merge(Env::prefixed("STORMFLY_").split("__"))
+            .extract()
+            .with_context(|| fl!("config-invalid"))
     }
 }
