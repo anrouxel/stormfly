@@ -1,3 +1,5 @@
+#![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
+
 mod cli;
 
 use anyhow::Result;
@@ -16,6 +18,9 @@ static GLOBAL: mimalloc::MiMalloc = mimalloc::MiMalloc;
 
 #[tokio::main]
 async fn main() -> Result<()> {
+    #[cfg(all(windows, not(debug_assertions)))]
+    cli::attach_parent_console();
+
     let cli = Cli::parse();
     tracing_subscriber::fmt()
         .with_max_level(cli.verbosity)

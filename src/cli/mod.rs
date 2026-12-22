@@ -35,6 +35,15 @@ enum Command {
     },
 }
 
+#[cfg(all(windows, not(debug_assertions)))]
+pub fn attach_parent_console() {
+    use windows::Win32::System::Console::{ATTACH_PARENT_PROCESS, AttachConsole};
+
+    unsafe {
+        let _ = AttachConsole(ATTACH_PARENT_PROCESS);
+    }
+}
+
 impl Cli {
     pub async fn execute(self) -> Result<()> {
         match self.command {
