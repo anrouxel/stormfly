@@ -1,6 +1,7 @@
 mod autostart_cmd;
 mod config_cmd;
 mod run_cmd;
+mod self_update_cmd;
 
 use anyhow::Result;
 use clap::{Parser, Subcommand};
@@ -8,6 +9,8 @@ use std::path::PathBuf;
 
 use autostart_cmd::AutostartAction;
 use config_cmd::ConfigAction;
+
+use crate::cli::self_update_cmd::SelfUpdateAction;
 
 #[derive(Debug, Parser)]
 #[command(version, about, long_about = None)]
@@ -33,6 +36,10 @@ enum Command {
         #[command(subcommand)]
         action: ConfigAction,
     },
+    SelfUpdate {
+        #[command(subcommand)]
+        action: Option<SelfUpdateAction>,
+    },
 }
 
 #[cfg(all(windows, not(debug_assertions)))]
@@ -50,6 +57,7 @@ impl Cli {
             Command::Run { config } => run_cmd::execute(config).await,
             Command::Autostart { action } => autostart_cmd::execute(action),
             Command::Config { action } => config_cmd::execute(action),
+            Command::SelfUpdate { action } => self_update_cmd::execute(action).await,
         }
     }
 }
