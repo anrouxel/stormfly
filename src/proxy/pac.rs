@@ -14,17 +14,17 @@ use rama::{
     net::client::SystemProxyLayer,
 };
 
-use crate::config::{Config, PacBackend, PacMode};
+use crate::config::{Pac, PacBackend, PacMode};
 
 pub fn build_pac_layer<S>(
-    config: &Config,
+    config: &Pac,
     client: Arc<S>,
 ) -> Either<PacProxyRoutesLayer, SystemProxyLayer<SystemPacProxy>>
 where
     S: Service<Request, Output = Response>,
     S::Error: Into<Box<dyn std::error::Error + Send + Sync>>,
 {
-    let backend = match config.pac.backend {
+    let backend = match config.backend {
         PacBackend::Native => JsBackend::Native,
         PacBackend::Cranelift => JsBackend::Cranelift,
     };
@@ -39,7 +39,7 @@ where
         .with_env(env)
         .with_sanitize(PacUrlSanitize::All);
 
-    return match &config.pac.mode {
+    return match &config.mode {
         PacMode::Manual { url } => {
             let resolver = resolver_builder.build(provider, url.clone()).unwrap();
 

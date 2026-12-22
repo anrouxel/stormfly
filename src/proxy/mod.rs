@@ -31,7 +31,7 @@ use std::{convert::Infallible, sync::Arc, time::Duration};
 use crate::config::Config;
 
 pub async fn run(config: Config) {
-    let dns_resolver = build_dns_resolver(&config);
+    let dns_resolver = build_dns_resolver(&config.dns);
 
     try_init_global_dns_resolver(dns_resolver.clone()).unwrap();
 
@@ -58,7 +58,7 @@ pub async fn run(config: Config) {
         );
 
         let client = Arc::new(EasyHttpWebClient::default());
-        let pac_layer = build_pac_layer(&config, client.clone());
+        let pac_layer = build_pac_layer(&config.pac, client.clone());
 
         let plain_proxy = service_fn(move |req: Request| {
             let client = client.clone();
