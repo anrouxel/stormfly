@@ -1,6 +1,7 @@
 mod dns;
 mod pac;
 
+use anyhow::Result;
 use dns::build_dns_resolver;
 use pac::build_pac_layer;
 use rama::{
@@ -26,26 +27,24 @@ use rama::{
     tcp::{client::service::TcpConnector, posted_recv::PostedRecvLayer, server::TcpListener},
 };
 
-use std::{convert::Infallible, sync::Arc, time::Duration};
+use std::{convert::Infallible, net::SocketAddr, sync::Arc, time::Duration};
 
 use crate::config::Config;
 
-pub async fn run(config: Config) {
+pub async fn server(scope: &Scope, config: Config) -> Result<SocketAddr> {
     let dns_resolver = build_dns_resolver(&config.dns);
 
     try_init_global_dns_resolver(dns_resolver.clone()).unwrap();
 
-    let scope = Scope::new()
-        .with_default_signal()
-        .with_grace(config.server.grace);
-
     let weak_scope = scope.clone_weak();
-    scope.spawn_task(async move {
-        let listener = TcpListener::build(weak_scope.clone())
-            .bind_address((config.server.listen, config.server.port.get()))
-            .await
-            .expect("failed to bind proxy listener");
 
+    let listener = TcpListener::build(weak_scope.clone())
+        .bind_address((config.server.listen, config.server.port.get()))
+        .await
+        .expect("failed to bind proxy listener");
+    let addr = listener.local_addr().unwrap();
+
+    scope.spawn_task(async move {
         let connect = EagerHttpProxyConnector::new(
             ProxyRoutesConnector::new(HttpConnectProxyConnectorLayer::new().into_layer(
                 HttpConnectorLayer::default().into_layer(
@@ -79,7 +78,8 @@ pub async fn run(config: Config) {
 
         listener.serve(http_service).await;
     });
-    scope.join().await.unwrap();
+
+    Ok(addr)
 }
 
 async fn http_plain_proxy<S>(client: Arc<S>, req: Request) -> Result<Response, Infallible>

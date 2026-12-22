@@ -2,7 +2,6 @@ use rama::dns::client::{HickoryDnsResolver, hickory::resolver::config::ResolverO
 
 use crate::config::Dns;
 
-
 pub fn build_dns_resolver(config: &Dns) -> HickoryDnsResolver {
     let mut dns_options = ResolverOpts::default();
     dns_options.positive_max_ttl = config.positive_max_ttl;

@@ -1,13 +1,10 @@
 use std::path::PathBuf;
 
+use anyhow::{Ok, Result};
 use clap::Parser;
-use tracing::info;
-
-use crate::config::Config;
-
-mod config;
-mod i18n;
-mod proxy;
+use rama::graceful::Scope;
+use stormfly::{config::Config, fl, i18n, proxy};
+use tracing::{debug, info};
 
 #[derive(Debug, Parser)]
 #[command(version, about, long_about = None)]
@@ -20,7 +17,7 @@ struct Cli {
 }
 
 #[tokio::main]
-async fn main() {
+async fn main() -> Result<()> {
     let cli = Cli::parse();
     tracing_subscriber::fmt()
         .with_max_level(cli.verbosity)
@@ -28,9 +25,17 @@ async fn main() {
 
     i18n::init_i18n();
 
-    let config = Config::load(cli.config).expect("failed to load config");
+    let config = Config::load(cli.config).unwrap();
 
-    info!("{}", fl!("hello-world"));
+    debug!("{}", fl!("config-loaded", config = format!("{:?}", config)));
 
-    proxy::run(config).await;
+    let scope = Scope::new()
+        .with_default_signal()
+        .with_grace(config.server.grace);
+
+    let addr = proxy::server(&scope, config).await.unwrap();
+    info!("{}", fl!("proxy-running", addr = addr.to_string()));
+
+    scope.join().await.unwrap();
+    Ok(())
 }
