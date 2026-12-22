@@ -8,5 +8,5 @@ pub fn build_dns_resolver(config: &Dns) -> HickoryDnsResolver {
     dns_options.positive_min_ttl = config.positive_min_ttl;
     dns_options.negative_min_ttl = config.negative_min_ttl;
     dns_options.negative_max_ttl = config.negative_max_ttl;
-    return HickoryDnsResolver::try_new_system_with_options(dns_options).unwrap();
+    HickoryDnsResolver::try_new_system_with_options(dns_options).unwrap()
 }

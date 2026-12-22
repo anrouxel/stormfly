@@ -39,7 +39,7 @@ where
         .with_env(env)
         .with_sanitize(PacUrlSanitize::All);
 
-    return match &config.mode {
+    match &config.mode {
         PacMode::Manual { url } => {
             let resolver = resolver_builder.build(provider, url.clone()).unwrap();
 
@@ -49,5 +49,5 @@ where
         PacMode::Auto => Either::B(SystemProxyLayer::new().with_pac_service(
             SystemPacProxy::new(provider).with_resolver_builder(resolver_builder),
         )),
-    };
+    }
 }
