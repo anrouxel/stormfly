@@ -21,3 +21,15 @@ toml = "1.2.3"
 tracing = "0.1"
 tracing-subscriber = "0.3"
 url = { version = "2.5.9", features = ["serde"] }
+
+[target.'cfg(target_family = "unix")'.dependencies]
+tikv-jemallocator = "0.8.0"
+
+[target.'cfg(windows)'.dependencies]
+mimalloc = { version = "3.7.3", features = ["secure_basic"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
