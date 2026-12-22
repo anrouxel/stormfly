@@ -18,7 +18,7 @@ impl Default for Server {
     fn default() -> Self {
         Self {
             listen: IpAddr::V4(Ipv4Addr::LOCALHOST),
-            port: NonZeroU16::new(8080).unwrap(),
+            port: NonZeroU16::new(3128).unwrap(),
             grace: Duration::from_secs(30),
         }
     }

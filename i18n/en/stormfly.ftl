@@ -1,4 +1,12 @@
 config-file-not-found = Config file not found: { $path }
 config-invalid = Invalid configuration
 config-loaded = Config loaded: { $config }
+config-init = Default configuration written to: { $path }
+config-validate = Configuration is valid
+config-exists = Config file already exists: { $path } (use --force to overwrite)
+config-write-failed = Failed to write config file: { $path }
 proxy-running = Proxy server running at: { $addr }
+autostart-enabled = Autostart enabled
+autostart-disabled = Autostart disabled
+autostart-status-enabled = Autostart is enabled
+autostart-status-disabled = Autostart is disabled

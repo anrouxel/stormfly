@@ -2,8 +2,9 @@ use rama::net::uri::Uri;
 use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
-#[serde(default, deny_unknown_fields)]
+#[serde(default)]
 pub struct Pac {
+    #[serde(flatten)]
     pub mode: PacMode,
     pub backend: PacBackend,
 }
