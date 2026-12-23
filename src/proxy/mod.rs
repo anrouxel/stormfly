@@ -22,7 +22,10 @@ use rama::{
         server::HttpServer,
     },
     layer::{ConsumeErrLayer, TimeoutLayer},
-    net::{client::ProxyRoutesConnector, proxy::IoForwardService},
+    net::{
+        client::{MaybeProxiedConnector, ProxiedRoute, ProxyRoutesConnector},
+        proxy::IoForwardService,
+    },
     service::service_fn,
     tcp::{client::service::TcpConnector, posted_recv::PostedRecvLayer, server::TcpListener},
 };
@@ -44,16 +47,26 @@ pub async fn server(scope: &Scope, config: Config) -> Result<SocketAddr> {
     let addr = listener.local_addr().unwrap();
 
     scope.spawn_task(async move {
-        let connect = EagerHttpProxyConnector::new(
-            ProxyRoutesConnector::new(HttpConnectProxyConnectorLayer::new().into_layer(
-                HttpConnectorLayer::default().into_layer(
-                    TimeoutLayer::new(Duration::from_secs(30)).into_layer(DnsConnector::new(
-                        PostedRecvLayer::new().into_layer(TcpConnector::new()),
-                    )),
-                ),
-            )),
-            IoForwardService::new(weak_scope.clone()),
+        let direct = TimeoutLayer::new(Duration::from_secs(30)).into_layer(DnsConnector::new(
+            PostedRecvLayer::new().into_layer(TcpConnector::new()),
+        ));
+
+        let proxy = HttpConnectProxyConnectorLayer::new().into_layer(
+            HttpConnectorLayer::default().into_layer(
+                TimeoutLayer::new(Duration::from_secs(30)).into_layer(DnsConnector::new(
+                    PostedRecvLayer::new().into_layer(TcpConnector::new()),
+                )),
+            ),
         );
+
+        let connector = ProxyRoutesConnector::new(MaybeProxiedConnector::new(
+            direct,
+            proxy,
+            ProxiedRoute::new(),
+        ));
+
+        let connect =
+            EagerHttpProxyConnector::new(connector, IoForwardService::new(weak_scope.clone()));
 
         let client = Arc::new(EasyHttpWebClient::default());
         let pac_layer = build_pac_layer(&config.pac, client.clone());
