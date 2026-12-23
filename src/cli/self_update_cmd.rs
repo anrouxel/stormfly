@@ -1,10 +1,10 @@
 use anyhow::Result;
-use clap::{Subcommand};
+use clap::Subcommand;
 use self_update::{backends::github, cargo_crate_version};
 
 #[derive(Debug, Subcommand)]
 pub enum SelfUpdateAction {
-    Check
+    Check,
 }
 
 pub async fn execute(action: Option<SelfUpdateAction>) -> Result<()> {
@@ -16,15 +16,17 @@ pub async fn execute(action: Option<SelfUpdateAction>) -> Result<()> {
         .current_version(cargo_crate_version!())
         .build_async()?;
     match action {
-        Some(SelfUpdateAction::Check) => {
-            match updater.is_update_available_async().await? {
-                Some(release) => {
-                    println!("Update available: {} -> {}", cargo_crate_version!(), release.version());
-                    println!("Run `stormfly self-update` to update.");
-                }
-                None => println!("No update available."),
+        Some(SelfUpdateAction::Check) => match updater.is_update_available_async().await? {
+            Some(release) => {
+                println!(
+                    "Update available: {} -> {}",
+                    cargo_crate_version!(),
+                    release.version()
+                );
+                println!("Run `stormfly self-update` to update.");
             }
-        }
+            None => println!("No update available."),
+        },
         _ => {
             let status = updater.update_async().await?;
             if status.is_updated() {
